@@ -1,0 +1,494 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0A72D4DF06AD48578D23E235 /* Reader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FA61A587A4E8EBB89F525ED /* Reader.swift */; };
+		258670681C6EB84768A9B908 /* JimakuClipApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F5781E429132CBF9C75A49F /* JimakuClipApp.swift */; };
+		38C1C681D61B42D175ACD73A /* transcript.js in Resources */ = {isa = PBXBuildFile; fileRef = AE5A7C5FA7E61D6D3A93E154 /* transcript.js */; };
+		3A219D52D31036C4026188AC /* Reader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FA61A587A4E8EBB89F525ED /* Reader.swift */; };
+		51B55810AD91D062D57C04F7 /* transcript.js in Resources */ = {isa = PBXBuildFile; fileRef = AE5A7C5FA7E61D6D3A93E154 /* transcript.js */; };
+		53FC7222C1D7F0C1B1BCAA86 /* icon128.png in Resources */ = {isa = PBXBuildFile; fileRef = 1C51B596766C1D1EC26E31D7 /* icon128.png */; };
+		72B560CA16BF9517CFF6587F /* JimakuShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B3E17CEE33E0BEC4A3778AF4 /* JimakuShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		9F18884B03AF4541EDA63227 /* UI.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEE34240E79F14E2475AC96F /* UI.swift */; };
+		B38A7F58A8D92E71059E400C /* XPage.js in Resources */ = {isa = PBXBuildFile; fileRef = 4AFA0899DE8BB599C3328D4A /* XPage.js */; };
+		B9A49D5D8B1997658C754CFA /* UI.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEE34240E79F14E2475AC96F /* UI.swift */; };
+		D3F894E8A6BB711EABEBB50A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4A9B8167373DDD943B2B0729 /* Assets.xcassets */; };
+		DDCD2B8E8F5FAFFC0CA184B2 /* XConversation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EC24614A74589B1B4A2057A /* XConversation.swift */; };
+		E3CD76DA52667A5043AFD163 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7422D274CEE4B372AFE730B /* ShareViewController.swift */; };
+		F5AA9F7749252371A75969A6 /* icon128.png in Resources */ = {isa = PBXBuildFile; fileRef = 1C51B596766C1D1EC26E31D7 /* icon128.png */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A753A86F39F78CA497797258 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BDFE93FDBB51DD29870D1EAB /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D288FA3D10FE39F8F36C6319;
+			remoteInfo = JimakuShare;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		9B92A263020A370F2E3DD8F5 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				72B560CA16BF9517CFF6587F /* JimakuShare.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		1C51B596766C1D1EC26E31D7 /* icon128.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon128.png; sourceTree = "<group>"; };
+		1F5781E429132CBF9C75A49F /* JimakuClipApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JimakuClipApp.swift; sourceTree = "<group>"; };
+		4A9B8167373DDD943B2B0729 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		4AFA0899DE8BB599C3328D4A /* XPage.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = XPage.js; sourceTree = "<group>"; };
+		4EC24614A74589B1B4A2057A /* XConversation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XConversation.swift; sourceTree = "<group>"; };
+		578F6007B63DCB0BAC018838 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		7FA61A587A4E8EBB89F525ED /* Reader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reader.swift; sourceTree = "<group>"; };
+		8FC0B2AA31FD1232E139B998 /* JimakuClip.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = JimakuClip.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		913AF2963C56D6F2BEE1C0C0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		AE5A7C5FA7E61D6D3A93E154 /* transcript.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = transcript.js; sourceTree = "<group>"; };
+		B3E17CEE33E0BEC4A3778AF4 /* JimakuShare.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = JimakuShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		DEE34240E79F14E2475AC96F /* UI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI.swift; sourceTree = "<group>"; };
+		E7422D274CEE4B372AFE730B /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		064FA0250A4527F7109375D7 /* extension */ = {
+			isa = PBXGroup;
+			children = (
+				AE5A7C5FA7E61D6D3A93E154 /* transcript.js */,
+			);
+			name = extension;
+			path = ../extension;
+			sourceTree = "<group>";
+		};
+		0C0985831404363ECF5D90F1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				8FC0B2AA31FD1232E139B998 /* JimakuClip.app */,
+				B3E17CEE33E0BEC4A3778AF4 /* JimakuShare.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		1EF718EB26D4F64F591875D7 /* icons */ = {
+			isa = PBXGroup;
+			children = (
+				1C51B596766C1D1EC26E31D7 /* icon128.png */,
+			);
+			name = icons;
+			path = ../extension/icons;
+			sourceTree = "<group>";
+		};
+		316A9A6ADBD23EC29E0340D2 /* Share */ = {
+			isa = PBXGroup;
+			children = (
+				578F6007B63DCB0BAC018838 /* Info.plist */,
+				E7422D274CEE4B372AFE730B /* ShareViewController.swift */,
+				4EC24614A74589B1B4A2057A /* XConversation.swift */,
+				4AFA0899DE8BB599C3328D4A /* XPage.js */,
+			);
+			path = Share;
+			sourceTree = "<group>";
+		};
+		5452CF95B0A87D9A3EECFA36 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				4A9B8167373DDD943B2B0729 /* Assets.xcassets */,
+				913AF2963C56D6F2BEE1C0C0 /* Info.plist */,
+				1F5781E429132CBF9C75A49F /* JimakuClipApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		F3873A9209C51D8567901703 = {
+			isa = PBXGroup;
+			children = (
+				5452CF95B0A87D9A3EECFA36 /* App */,
+				064FA0250A4527F7109375D7 /* extension */,
+				1EF718EB26D4F64F591875D7 /* icons */,
+				316A9A6ADBD23EC29E0340D2 /* Share */,
+				F85CB61444F20ED545662883 /* Shared */,
+				0C0985831404363ECF5D90F1 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		F85CB61444F20ED545662883 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				7FA61A587A4E8EBB89F525ED /* Reader.swift */,
+				DEE34240E79F14E2475AC96F /* UI.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5D6C6E4D54C752FEBC54A667 /* JimakuClip */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2F4393428597DF817232947B /* Build configuration list for PBXNativeTarget "JimakuClip" */;
+			buildPhases = (
+				F353D8818DF52503D88A695B /* Sources */,
+				06E35E8F412E5FCC5C4A482C /* Resources */,
+				9B92A263020A370F2E3DD8F5 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A8864562E0FBD09089864F3D /* PBXTargetDependency */,
+			);
+			name = JimakuClip;
+			packageProductDependencies = (
+			);
+			productName = JimakuClip;
+			productReference = 8FC0B2AA31FD1232E139B998 /* JimakuClip.app */;
+			productType = "com.apple.product-type.application";
+		};
+		D288FA3D10FE39F8F36C6319 /* JimakuShare */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F2E699B4EE261CEE5B55D071 /* Build configuration list for PBXNativeTarget "JimakuShare" */;
+			buildPhases = (
+				A78299D63D616757C8CAAD78 /* Sources */,
+				3D523616E3989BA97AC12744 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = JimakuShare;
+			packageProductDependencies = (
+			);
+			productName = JimakuShare;
+			productReference = B3E17CEE33E0BEC4A3778AF4 /* JimakuShare.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		BDFE93FDBB51DD29870D1EAB /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					5D6C6E4D54C752FEBC54A667 = {
+						ProvisioningStyle = Automatic;
+					};
+					D288FA3D10FE39F8F36C6319 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 6A6E1AA8655DF8585B0E5FB2 /* Build configuration list for PBXProject "JimakuClip" */;
+			developmentRegion = ja;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				ja,
+			);
+			mainGroup = F3873A9209C51D8567901703;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 0C0985831404363ECF5D90F1 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5D6C6E4D54C752FEBC54A667 /* JimakuClip */,
+				D288FA3D10FE39F8F36C6319 /* JimakuShare */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		06E35E8F412E5FCC5C4A482C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D3F894E8A6BB711EABEBB50A /* Assets.xcassets in Resources */,
+				53FC7222C1D7F0C1B1BCAA86 /* icon128.png in Resources */,
+				38C1C681D61B42D175ACD73A /* transcript.js in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3D523616E3989BA97AC12744 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B38A7F58A8D92E71059E400C /* XPage.js in Resources */,
+				F5AA9F7749252371A75969A6 /* icon128.png in Resources */,
+				51B55810AD91D062D57C04F7 /* transcript.js in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A78299D63D616757C8CAAD78 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3A219D52D31036C4026188AC /* Reader.swift in Sources */,
+				E3CD76DA52667A5043AFD163 /* ShareViewController.swift in Sources */,
+				B9A49D5D8B1997658C754CFA /* UI.swift in Sources */,
+				DDCD2B8E8F5FAFFC0CA184B2 /* XConversation.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F353D8818DF52503D88A695B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				258670681C6EB84768A9B908 /* JimakuClipApp.swift in Sources */,
+				0A72D4DF06AD48578D23E235 /* Reader.swift in Sources */,
+				9F18884B03AF4541EDA63227 /* UI.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A8864562E0FBD09089864F3D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D288FA3D10FE39F8F36C6319 /* JimakuShare */;
+			targetProxy = A753A86F39F78CA497797258 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0E38F6FF1DBE3C51CD434C78 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 3;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.1;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		172D25EA0472269EC189A126 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 3;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.1;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		5DB37FA59223D3DE975C7D00 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.JimakuClip;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		6BF74A8A647DBA1411EED586 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				INFOPLIST_FILE = Share/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.JimakuClip.Share;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		74B863350CB7306483FB61DD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.JimakuClip;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		C7EF325DD128C357D99D99DD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				INFOPLIST_FILE = Share/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.JimakuClip.Share;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2F4393428597DF817232947B /* Build configuration list for PBXNativeTarget "JimakuClip" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				74B863350CB7306483FB61DD /* Debug */,
+				5DB37FA59223D3DE975C7D00 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6A6E1AA8655DF8585B0E5FB2 /* Build configuration list for PBXProject "JimakuClip" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				172D25EA0472269EC189A126 /* Debug */,
+				0E38F6FF1DBE3C51CD434C78 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F2E699B4EE261CEE5B55D071 /* Build configuration list for PBXNativeTarget "JimakuShare" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6BF74A8A647DBA1411EED586 /* Debug */,
+				C7EF325DD128C357D99D99DD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = BDFE93FDBB51DD29870D1EAB /* Project object */;
+}

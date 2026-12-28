@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "字幕クリップ",
+  "version": "1.0.0",
+  "description": "YouTubeの文字起こしを、開始時刻つきでクリップボードにコピーします。",
+  "permissions": ["clipboardWrite"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "文字起こしをコピー（時刻つき）",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": { "service_worker": "worker.js" },
+  "content_scripts": [{
+    "matches": ["https://www.youtube.com/*"],
+    "js": ["transcript.js", "clip.js"],
+    "css": ["clip.css"],
+    "run_at": "document_idle"
+  }]
+}

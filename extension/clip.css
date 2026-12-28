@@ -1,0 +1,15 @@
+ytd-watch-metadata #title-row:has(> #jimaku-clip) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+ytd-watch-metadata #title-row:has(> #jimaku-clip) > #title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+#jimaku-clip {
+  flex: none;
+  display: flex;
+  align-items: center;
+  margin: 2px 0;
+}
