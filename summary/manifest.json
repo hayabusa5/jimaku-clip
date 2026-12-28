@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "要約クリップ",
+  "version": "1.0.0",
+  "description": "記事やYouTubeの字幕を、Mac内のAI・Codex・Claude Codeから選んで要約します。",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsBdhw0nfTKXKrKx0eAFcNkrYjTFm0Yy8y5z9CFKVTsp2H0pV+EsHoyUqIT0VH9uNdngCSElVHRQbexoOQlyQXQj//m/AvEU19ecs7tOrmi2ZTd45uV4ErAVbRQEiVsFinLk4tT+lJsgVCAfhuiKKnQRm6rcc2mFSeTMQU4Znh3SvnULoqxEevuRAqO/KOkpdSyYUQuLwUJzZFzd3hcPdW5Ta6vGrI/khr3GNHoX/voLbfk6+8bbEIMwHZ09G+CHhocYqSduqp2gJTRgi4EU0VFIHh8fepXDedRjlEm8sHd9yNPdtV6GJv5dh8LBJyN58Z+pj2X5IUILCKhCb+QERRQIDAQAB",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "nativeMessaging"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "この記事・動画の字幕を要約",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_popup": "popup.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"
+  }
+}

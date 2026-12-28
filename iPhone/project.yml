@@ -7,8 +7,8 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.1"
-    CURRENT_PROJECT_VERSION: "4"
+    MARKETING_VERSION: "1.2"
+    CURRENT_PROJECT_VERSION: "5"
     CODE_SIGN_STYLE: Automatic
 targets:
   JimakuClip:
@@ -20,6 +20,8 @@ targets:
     sources:
       - App
       - Shared
+      - path: ../extension/XPage.js
+        buildPhase: resources
       - path: ../extension/transcript.js
         buildPhase: resources
       - path: ../extension/icons/icon128.png
@@ -44,11 +46,10 @@ targets:
     type: app-extension
     platform: iOS
     sources:
-      - path: Share
-        excludes: [XPage.js]
-      - path: Share/XPage.js
-        buildPhase: resources
+      - Share
       - Shared
+      - path: ../extension/XPage.js
+        buildPhase: resources
       - path: ../extension/transcript.js
         buildPhase: resources
       - path: ../extension/icons/icon128.png

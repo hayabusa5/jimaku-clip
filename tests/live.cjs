@@ -6,7 +6,8 @@ const path = require('node:path');
   const video = process.argv[2];
   assert.match(video || '', /^[a-zA-Z0-9_-]{11}$/, '公開動画の11文字の動画IDを指定してください');
   const ctx = await chromium.launchPersistentContext('', {
-    channel: 'chrome', headless: true, locale: 'ja-JP',
+    ...(process.env.BROWSER_PATH ? { executablePath: process.env.BROWSER_PATH } : { channel: 'chrome' }),
+    headless: true, locale: 'ja-JP',
     viewport:{width:Number(process.argv[3] || 1480),height:960},
     ignoreDefaultArgs:['--disable-extensions'],
     args:['--mute-audio','--enable-unsafe-extension-debugging']
@@ -14,7 +15,8 @@ const path = require('node:path');
   try {
     const dev = await ctx.browser().newBrowserCDPSession();
     const { id } = await dev.send('Extensions.loadUnpacked',{path:path.resolve(__dirname,'../extension')});
-    const worker = ctx.serviceWorkers()[0] || await ctx.waitForEvent('serviceworker');
+    const isWorker = w => w.url().startsWith('chrome-extension://' + id + '/');
+    const worker = ctx.serviceWorkers().find(isWorker) || await ctx.waitForEvent('serviceworker', isWorker);
     assert.ok(worker.url().includes(id));
     const page = ctx.pages()[0];
     await page.route('**/*',route => /googlevideo\.com|doubleclick\.net|\.googleadservices\.com/.test(route.request().url()) || route.request().resourceType()==='media' ? route.abort() : route.continue());

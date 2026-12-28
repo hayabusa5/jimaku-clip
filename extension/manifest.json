@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
   "name": "字幕クリップ",
-  "version": "1.0.0",
-  "description": "YouTubeの文字起こしを、開始時刻つきでクリップボードにコピーします。",
-  "permissions": ["clipboardWrite"],
+  "version": "1.1.0",
+  "description": "YouTubeの時刻つき文字起こしや、開いたXの1投稿を表示名・投稿日時・リンクと一緒にコピーします。",
+  "permissions": ["clipboardWrite", "activeTab", "scripting"],
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
@@ -11,7 +11,7 @@
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_title": "文字起こしをコピー（時刻つき）",
+    "default_title": "YouTubeの文字起こし・Xの1投稿をコピー",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",

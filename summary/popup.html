@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>要約クリップ</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" width="32" height="32" alt="">
+    <div class="brand">
+      <h1>要約クリップ</h1>
+      <span id="destination"></span>
+    </div>
+    <button type="button" id="settings" aria-controls="editor" aria-expanded="false">AIと関心</button>
+  </header>
+  <main>
+    <div id="editor" hidden>
+      <label for="engine">要約に使うAI</label>
+      <select id="engine">
+        <option value="local">このMacだけで要約</option>
+        <option value="codex">Codex（ChatGPTでログイン）</option>
+        <option value="claude">Claude Code（Claudeでログイン）</option>
+      </select>
+      <p id="disclosure"></p>
+      <label for="focus">自分の関心や目標</label>
+      <textarea id="focus" maxlength="320" rows="4" placeholder="例　小さな本屋を運営中。初めてのお客さんにまた来てもらいたい。" spellcheck="false" autocomplete="off"></textarea>
+      <p class="note" id="notice">任意で320文字まで。設定はこのブラウザ内に保存します。</p>
+      <div class="row">
+        <button type="button" id="clear">初期化</button>
+        <button type="button" id="save" class="primary">保存して要約</button>
+      </div>
+    </div>
+    <div id="view">
+      <div id="source" hidden></div>
+      <div id="status" role="status" aria-live="polite">本文を確認しています</div>
+      <div id="result" hidden>
+        <section><h2>要点</h2><p id="gist"></p></section>
+        <section><h2>自分ならどう活かせるか</h2><p id="relevance"></p></section>
+        <section class="next"><h2>次の一手</h2><p id="action"></p></section>
+        <div class="row">
+          <button type="button" id="original" hidden>時刻付き字幕をコピー</button>
+          <button type="button" id="copy" class="primary">要約をコピー</button>
+        </div>
+        <small>AIの出力には誤りが含まれることがあります。</small>
+      </div>
+      <div id="failure" hidden>
+        <p id="problem" role="alert"></p>
+        <button type="button" id="retry">もう一度試す</button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

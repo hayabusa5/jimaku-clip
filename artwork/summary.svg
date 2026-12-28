@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="要約クリップ">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2=".77" y2="1">
+      <stop stop-color="#222557"/>
+      <stop offset="1" stop-color="#5543B0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="226" fill="url(#sky)"/>
+  <path fill="#F6F5FF" d="M228 177h443c39 0 70 31 70 70v532c0 39-31 70-70 70H228c-39 0-70-31-70-70V247c0-39 31-70 70-70Z"/>
+  <path stroke="#48408F" stroke-linecap="round" stroke-width="59" d="M297 355h298M297 513h189M297 671h102"/>
+  <path fill="#83F2D0" stroke="#493C99" stroke-width="45" stroke-linejoin="round" d="M732 371c27 177 55 220 222 249-167 32-195 65-222 248-35-180-53-217-224-248 171-29 189-72 224-249Z"/>
+</svg>

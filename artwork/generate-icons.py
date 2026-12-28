@@ -13,3 +13,10 @@ for size in (16, 32, 48, 128, 1024):
 app = art.parent / "iPhone/App/Assets.xcassets/AppIcon.appiconset/AppIcon.png"
 square = (art / "icon.svg").read_text().replace('rx="226"', 'rx="0"')
 app.write_bytes(svg_to_bytes(svg_string=square))
+
+summary = art.parent / "summary" / "icons"
+summary.mkdir(exist_ok=True)
+for size in (16, 32, 48, 128):
+    (summary / f"icon{size}.png").write_bytes(
+        svg_to_bytes(svg_path=str(art / "summary.svg"), width=size, height=size)
+    )

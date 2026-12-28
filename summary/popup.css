@@ -1,0 +1,47 @@
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f8f8fc, #1d1b2a);
+  --ink: light-dark(#211d38, #f3f1ff);
+  --muted: light-dark(#625e76, #c0bcd4);
+  --accent: light-dark(#513fa1, #c3b4ff);
+  --line: light-dark(#e2e0ed, #413c53);
+  --card: light-dark(#ffffff, #29263a);
+  --mint: light-dark(#e1f6ef, #133932);
+  --forest: light-dark(#13594a, #89eacf);
+}
+body { margin: 0; width: 398px; font: 14px/1.66 -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif; background: var(--paper); color: var(--ink); overflow-wrap: anywhere }
+header, .row { display: flex; gap: 10px; align-items: center }
+header { padding: 12px 18px; border-bottom: 1px solid var(--line); background: var(--card) }
+h1 { font-size: 16px; line-height: 1.3; margin: 0 }
+main { padding: 12px 18px 15px }
+h2, label { color: var(--accent); margin: 0 0 4px; display: block; font-size: 13px; font-weight: 700 }
+section { padding: 11px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 13px; margin-bottom: 10px }
+.next { background: var(--mint); border-color: transparent }
+.next h2 { color: var(--forest) }
+p { margin: 0; white-space: pre-wrap }
+#source, .note, #destination, small { font-size: 12px; color: var(--muted) }
+#source { margin-bottom: 9px }
+#status { display: grid; justify-items: center; gap: 13px; padding: 38px 0 55px }
+#status::before { content: ""; width: 24px; height: 24px; border: 3px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin .9s linear infinite }
+@keyframes spin { to { transform: rotate(1turn) } }
+@media (prefers-reduced-motion: reduce) { #status::before { animation: none } }
+.row { justify-content: space-between; margin-top: 14px }
+button { cursor: pointer; padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--accent); font: inherit; font-size: 13px; font-weight: 600; flex-shrink: 0 }
+button:hover { border-color: var(--accent) }
+button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.primary { color: white; background: #5843bc; padding: 9px 14px; border: none; font-weight: 600 }
+.primary:hover { background: #483599 }
+#editor label { font-size: 16px; color: var(--ink) }
+textarea { width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); background: var(--card); font: inherit; resize: vertical; min-height: 105px; max-height: 260px; margin: 12px 0 4px }
+#problem { margin: 7px 0 13px }
+.brand { flex: 1 }
+#destination { display: block; color: var(--muted); line-height: 1.3; margin-top: 2px }
+select { width: 100%; color: var(--ink); background: var(--card); padding: 9px; border: 1px solid var(--line); border-radius: 8px; font: inherit }
+#disclosure { background: var(--mint); color: var(--forest); font-size: 13px; margin: 9px 0 15px; padding: 10px 12px; border-radius: 9px }
+textarea::placeholder { color: var(--muted) }
+#copy { margin-left: auto }
+#original { font-size: 12px; padding: 10px }
+#original[hidden] + #copy { width: 100% }
+small { display: block; margin-top: 7px; text-align: center }

@@ -1,4 +1,4 @@
-const jimakuTranscript = (() => {
+var jimakuTranscript = (() => {
   'use strict';
   const segments = 'transcript-segment-view-model, ytd-transcript-segment-renderer';
   const panelSelector = 'ytd-engagement-panel-section-list-renderer';

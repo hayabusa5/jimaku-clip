@@ -3,9 +3,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
 
-const scriptPath = path.resolve(__dirname, '../iPhone/Share/XPage.js');
+const scriptPath = path.resolve(__dirname, '../extension/XPage.js');
 
-async function runFixture({ url, body }) {
+async function runFixture({ url, body, single = false }) {
   const page = await browser.newPage();
   await page.route('**/*', route => route.fulfill({
     status: 200,
@@ -14,28 +14,32 @@ async function runFixture({ url, body }) {
   }));
   await page.goto(url);
   const source = fs.readFileSync(scriptPath, 'utf8');
-  const result = await page.evaluate(async source => {
+  const result = await page.evaluate(async ({source, single}) => {
     // The extension file is deliberately evaluated in the page, with no network
     // or app APIs. This is the same entry point Safari invokes.
     (0, eval)(source);
+    if (single) return ExtensionPreprocessingJS.readSingle();
     return await new Promise(resolve => {
       ExtensionPreprocessingJS.run({ completionFunction: resolve });
     });
-  }, source);
+  }, {source, single});
   await page.close();
   return result;
 }
 
 const article = ({ user, id, text, hidden = false, ad = false }) => `
   <article data-testid="tweet"${hidden ? ' hidden' : ''}${ad ? ' aria-label="プロモーション"' : ''}>
-    <div data-testid="User-Name"><a href="/${user}">@${user}</a></div>
+    <div data-testid="User-Name"><a href="/${user}"><span>編集部</span><img alt="🌱"></a><a href="/${user}">@${user}</a></div>
     <a role="link" href="/${user}/status/${id}?fixture=1"><time datetime="2026-01-01T00:00:00.000Z">now</time></a>
     <div data-testid="tweetText">${text}</div>
   </article>`;
 
 let browser;
 (async () => {
-  browser = await chromium.launch({ channel: 'chrome', headless: true });
+  browser = await chromium.launch({
+    ...(process.env.BROWSER_PATH ? { executablePath: process.env.BROWSER_PATH } : { channel: 'chrome' }),
+    headless: true
+  });
   try {
     const fixture = [
       '<article data-testid="tweet"><div data-testid="tweetText">親より上の文脈</div></article>',
@@ -65,6 +69,17 @@ let browser;
     ]);
     assert.equal(new Set(result.posts.map(post => post.url)).size, result.posts.length);
     console.log('X fixture: original post and loaded replies are ordered, deduplicated, and filtered');
+
+    const one = await runFixture({
+      url: 'https://x.com/fixture_author/status/1001/photo/1?ref=share', body: fixture, single: true
+    });
+    assert.deepEqual(one.posts, [{
+      displayName: '編集部🌱', author: '@fixture_author', createdAt: '2026-01-01T00:00:00.000Z',
+      text: '元投稿の本文です。', url: 'https://x.com/fixture_author/status/1001'
+    }]);
+    assert.equal(result.posts[1].displayName, '編集部🌱');
+    assert.equal(result.posts[1].createdAt, one.posts[0].createdAt);
+    console.log('1件モードは表示名・投稿日時を取得し、返信を含めない');
 
     const webShare = await runFixture({
       url: 'https://x.com/i/web/status/1001?ref=share',

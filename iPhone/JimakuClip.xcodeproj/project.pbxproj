@@ -7,18 +7,27 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0420ABF9FD6D120E16416B3A /* SharedInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB1A99E8AB56696EBBEE7765 /* SharedInput.swift */; };
 		0A72D4DF06AD48578D23E235 /* Reader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FA61A587A4E8EBB89F525ED /* Reader.swift */; };
+		0FE8C8DBE6F822E028BF2045 /* XPostBrowser.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5BC0ED0DF9C1E42B1B30980 /* XPostBrowser.swift */; };
+		152085A05599732E723B8E34 /* XConversation.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1EDFFC22623BEBF415F7416 /* XConversation.swift */; };
 		258670681C6EB84768A9B908 /* JimakuClipApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F5781E429132CBF9C75A49F /* JimakuClipApp.swift */; };
+		329494D711C7A5337D5B70EC /* JimakuURL.swift in Sources */ = {isa = PBXBuildFile; fileRef = D91B5EBA655ED8174331BD31 /* JimakuURL.swift */; };
 		38C1C681D61B42D175ACD73A /* transcript.js in Resources */ = {isa = PBXBuildFile; fileRef = AE5A7C5FA7E61D6D3A93E154 /* transcript.js */; };
 		3A219D52D31036C4026188AC /* Reader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FA61A587A4E8EBB89F525ED /* Reader.swift */; };
+		3CEE7BC7DF935C8583CBC27E /* JimakuURL.swift in Sources */ = {isa = PBXBuildFile; fileRef = D91B5EBA655ED8174331BD31 /* JimakuURL.swift */; };
 		51B55810AD91D062D57C04F7 /* transcript.js in Resources */ = {isa = PBXBuildFile; fileRef = AE5A7C5FA7E61D6D3A93E154 /* transcript.js */; };
 		53FC7222C1D7F0C1B1BCAA86 /* icon128.png in Resources */ = {isa = PBXBuildFile; fileRef = 1C51B596766C1D1EC26E31D7 /* icon128.png */; };
 		72B560CA16BF9517CFF6587F /* JimakuShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B3E17CEE33E0BEC4A3778AF4 /* JimakuShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		766AAD7EDBCCE657BDF7F332 /* XPostLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC62B56205BF6D5E43906906 /* XPostLink.swift */; };
+		794AD8C5ED3DB00CA13B45F0 /* XPage.js in Resources */ = {isa = PBXBuildFile; fileRef = E1F4A7AEC71975625EF9DF5E /* XPage.js */; };
+		9B1D5B7EF1F4EEC1F86B5FCF /* XPostBrowser.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5BC0ED0DF9C1E42B1B30980 /* XPostBrowser.swift */; };
+		9CD9C56F533023AE4D17B1CC /* XPage.js in Resources */ = {isa = PBXBuildFile; fileRef = E1F4A7AEC71975625EF9DF5E /* XPage.js */; };
 		9F18884B03AF4541EDA63227 /* UI.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEE34240E79F14E2475AC96F /* UI.swift */; };
-		B38A7F58A8D92E71059E400C /* XPage.js in Resources */ = {isa = PBXBuildFile; fileRef = 4AFA0899DE8BB599C3328D4A /* XPage.js */; };
 		B9A49D5D8B1997658C754CFA /* UI.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEE34240E79F14E2475AC96F /* UI.swift */; };
+		D0D8E83B5C7B2800B738B8F1 /* XPostLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC62B56205BF6D5E43906906 /* XPostLink.swift */; };
 		D3F894E8A6BB711EABEBB50A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4A9B8167373DDD943B2B0729 /* Assets.xcassets */; };
-		DDCD2B8E8F5FAFFC0CA184B2 /* XConversation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EC24614A74589B1B4A2057A /* XConversation.swift */; };
+		D5D8C090C86B5BAAE35CCFE3 /* XConversation.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1EDFFC22623BEBF415F7416 /* XConversation.swift */; };
 		E3CD76DA52667A5043AFD163 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7422D274CEE4B372AFE730B /* ShareViewController.swift */; };
 		F5AA9F7749252371A75969A6 /* icon128.png in Resources */ = {isa = PBXBuildFile; fileRef = 1C51B596766C1D1EC26E31D7 /* icon128.png */; };
 /* End PBXBuildFile section */
@@ -51,15 +60,19 @@
 		1C51B596766C1D1EC26E31D7 /* icon128.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon128.png; sourceTree = "<group>"; };
 		1F5781E429132CBF9C75A49F /* JimakuClipApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JimakuClipApp.swift; sourceTree = "<group>"; };
 		4A9B8167373DDD943B2B0729 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		4AFA0899DE8BB599C3328D4A /* XPage.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = XPage.js; sourceTree = "<group>"; };
-		4EC24614A74589B1B4A2057A /* XConversation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XConversation.swift; sourceTree = "<group>"; };
 		578F6007B63DCB0BAC018838 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		7FA61A587A4E8EBB89F525ED /* Reader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reader.swift; sourceTree = "<group>"; };
 		8FC0B2AA31FD1232E139B998 /* JimakuClip.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = JimakuClip.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		913AF2963C56D6F2BEE1C0C0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		AE5A7C5FA7E61D6D3A93E154 /* transcript.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = transcript.js; sourceTree = "<group>"; };
 		B3E17CEE33E0BEC4A3778AF4 /* JimakuShare.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = JimakuShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		C1EDFFC22623BEBF415F7416 /* XConversation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XConversation.swift; sourceTree = "<group>"; };
+		CB1A99E8AB56696EBBEE7765 /* SharedInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedInput.swift; sourceTree = "<group>"; };
+		CC62B56205BF6D5E43906906 /* XPostLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XPostLink.swift; sourceTree = "<group>"; };
+		D91B5EBA655ED8174331BD31 /* JimakuURL.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JimakuURL.swift; sourceTree = "<group>"; };
 		DEE34240E79F14E2475AC96F /* UI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UI.swift; sourceTree = "<group>"; };
+		E1F4A7AEC71975625EF9DF5E /* XPage.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = XPage.js; sourceTree = "<group>"; };
+		E5BC0ED0DF9C1E42B1B30980 /* XPostBrowser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XPostBrowser.swift; sourceTree = "<group>"; };
 		E7422D274CEE4B372AFE730B /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -68,6 +81,7 @@
 			isa = PBXGroup;
 			children = (
 				AE5A7C5FA7E61D6D3A93E154 /* transcript.js */,
+				E1F4A7AEC71975625EF9DF5E /* XPage.js */,
 			);
 			name = extension;
 			path = ../extension;
@@ -95,9 +109,8 @@
 			isa = PBXGroup;
 			children = (
 				578F6007B63DCB0BAC018838 /* Info.plist */,
+				CB1A99E8AB56696EBBEE7765 /* SharedInput.swift */,
 				E7422D274CEE4B372AFE730B /* ShareViewController.swift */,
-				4EC24614A74589B1B4A2057A /* XConversation.swift */,
-				4AFA0899DE8BB599C3328D4A /* XPage.js */,
 			);
 			path = Share;
 			sourceTree = "<group>";
@@ -127,8 +140,12 @@
 		F85CB61444F20ED545662883 /* Shared */ = {
 			isa = PBXGroup;
 			children = (
+				D91B5EBA655ED8174331BD31 /* JimakuURL.swift */,
 				7FA61A587A4E8EBB89F525ED /* Reader.swift */,
 				DEE34240E79F14E2475AC96F /* UI.swift */,
+				C1EDFFC22623BEBF415F7416 /* XConversation.swift */,
+				E5BC0ED0DF9C1E42B1B30980 /* XPostBrowser.swift */,
+				CC62B56205BF6D5E43906906 /* XPostLink.swift */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -217,6 +234,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				D3F894E8A6BB711EABEBB50A /* Assets.xcassets in Resources */,
+				9CD9C56F533023AE4D17B1CC /* XPage.js in Resources */,
 				53FC7222C1D7F0C1B1BCAA86 /* icon128.png in Resources */,
 				38C1C681D61B42D175ACD73A /* transcript.js in Resources */,
 			);
@@ -226,7 +244,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				B38A7F58A8D92E71059E400C /* XPage.js in Resources */,
+				794AD8C5ED3DB00CA13B45F0 /* XPage.js in Resources */,
 				F5AA9F7749252371A75969A6 /* icon128.png in Resources */,
 				51B55810AD91D062D57C04F7 /* transcript.js in Resources */,
 			);
@@ -239,10 +257,14 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3CEE7BC7DF935C8583CBC27E /* JimakuURL.swift in Sources */,
 				3A219D52D31036C4026188AC /* Reader.swift in Sources */,
 				E3CD76DA52667A5043AFD163 /* ShareViewController.swift in Sources */,
+				0420ABF9FD6D120E16416B3A /* SharedInput.swift in Sources */,
 				B9A49D5D8B1997658C754CFA /* UI.swift in Sources */,
-				DDCD2B8E8F5FAFFC0CA184B2 /* XConversation.swift in Sources */,
+				152085A05599732E723B8E34 /* XConversation.swift in Sources */,
+				0FE8C8DBE6F822E028BF2045 /* XPostBrowser.swift in Sources */,
+				766AAD7EDBCCE657BDF7F332 /* XPostLink.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -251,8 +273,12 @@
 			buildActionMask = 2147483647;
 			files = (
 				258670681C6EB84768A9B908 /* JimakuClipApp.swift in Sources */,
+				329494D711C7A5337D5B70EC /* JimakuURL.swift in Sources */,
 				0A72D4DF06AD48578D23E235 /* Reader.swift in Sources */,
 				9F18884B03AF4541EDA63227 /* UI.swift in Sources */,
+				D5D8C090C86B5BAAE35CCFE3 /* XConversation.swift in Sources */,
+				9B1D5B7EF1F4EEC1F86B5FCF /* XPostBrowser.swift in Sources */,
+				D0D8E83B5C7B2800B738B8F1 /* XPostLink.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -302,7 +328,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -315,7 +341,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.1;
+				MARKETING_VERSION = 1.2;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -361,7 +387,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -380,7 +406,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.1;
+				MARKETING_VERSION = 1.2;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;

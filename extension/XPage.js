@@ -1,4 +1,4 @@
-// Safari が「共有 → 字幕クリップ」の操作時にだけ呼ぶ。ページの移動や追加取得は行わない。
+// ブラウザのコピー操作とSafariの共有で使う。ページの移動や追加取得は行わない。
 var ExtensionPreprocessingJS = (() => {
   'use strict';
   const article = 'article[data-testid="tweet"]';
@@ -11,7 +11,7 @@ var ExtensionPreprocessingJS = (() => {
     let link;
     try { link = new URL(value); } catch { return null; }
     if (link.protocol !== 'https:' || !xHost.test(link.hostname) || link.port || link.username || link.password) return null;
-    const found = link.pathname.match(/^\/([A-Za-z0-9_]{1,15}|i\/web)\/status\/([0-9]{1,20})\/?$/);
+    const found = link.pathname.match(/^\/([A-Za-z0-9_]{1,15}|i\/web)\/status\/([0-9]{1,20})(?:\/(?:photo|video)\/[1-4])?\/?$/);
     if (!found) return null;
     return { user: found[1], id: found[2] };
   }
@@ -60,15 +60,43 @@ var ExtensionPreprocessingJS = (() => {
       if (!belongsTo(time, post) || time.closest('[data-testid="tweetText"]')) continue;
       const status = statusURL(time.closest('a').href);
       if (!status || status.user === 'i/web' || status.user === 'i') continue;
-      return status;
+      const raw = time.getAttribute('datetime') || '';
+      const date = new Date(raw);
+      const createdAt = /^\d{4}-\d\d-\d\dT.*(Z|[+-]\d\d:\d\d)$/.test(raw) && Number.isFinite(date.getTime())
+        ? date.toISOString() : '';
+      return { ...status, createdAt };
     }
     return null;
   }
 
-  function collect(root) {
+  function postFields(post, status) {
+    const body = [...post.querySelectorAll('[data-testid="tweetText"]')]
+      .find(item => belongsTo(item, post));
+    const text = body ? readText(body) : '';
+    let displayName = '';
+    const userName = [...post.querySelectorAll('[data-testid="User-Name"]')]
+      .find(node => belongsTo(node, post));
+    if (userName) {
+      for (const link of userName.querySelectorAll('a[href]')) {
+        if (!visible(link) || link.pathname.toLowerCase() !== '/' + status.user.toLowerCase()) continue;
+        const name = readText(link).split('\n').map(line => line.trim())
+          .find(line => line && !/^@[A-Za-z0-9_]{1,15}$/.test(line));
+        if (name) {
+          const suffix = ' @' + status.user;
+          const label = name.toLowerCase().endsWith(suffix.toLowerCase()) ? name.slice(0, -suffix.length) : name;
+          displayName = Array.from(label.trim()).slice(0, 100).join('');
+          break;
+        }
+      }
+    }
+    return { author: '@' + status.user, displayName, createdAt: status.createdAt,
+      url: 'https://x.com/' + status.user + '/status/' + status.id, text };
+  }
+
+  function collect(root, single = false) {
     const primary = document.querySelector('main [data-testid="primaryColumn"], main[data-testid="primaryColumn"]') ||
       document.querySelector('[data-testid="primaryColumn"], main');
-    if (!primary) return { kind: 'x', error: 'Xの投稿をSafariで開いてから共有してください。' };
+    if (!primary) return { kind: 'x', error: 'Xで投稿を開き、本文が表示されてからお試しください。' };
 
     const posts = [];
     const seen = new Set();
@@ -90,8 +118,8 @@ var ExtensionPreprocessingJS = (() => {
         if (root.user !== 'i/web' && root.user !== 'i' && status.user.toLowerCase() !== root.user.toLowerCase()) continue;
         timeline = node.closest('[aria-label^="タイムライン"], [aria-label^="Timeline:"], [role="region"]');
       }
-      const body = [...node.querySelectorAll('[data-testid="tweetText"]')].find(item => belongsTo(item, node));
-      const text = body ? readText(body) : '';
+      const post = postFields(node, status);
+      const text = post.text;
       if (!text) {
         if (!posts.length) return { kind: 'x', error: '元投稿の本文が見つかりません。本文を表示してからもう一度共有してください。' };
         continue;
@@ -99,7 +127,8 @@ var ExtensionPreprocessingJS = (() => {
       if (posts.length >= 200 || total + text.length > 200000) { truncated = true; break; }
       seen.add(status.id);
       total += text.length;
-      posts.push({ author: '@' + status.user, url: 'https://x.com/' + status.user + '/status/' + status.id, text });
+      posts.push(post);
+      if (single) break;
     }
     if (!posts.length) return { kind: 'x', error: '元投稿が見つかりません。元投稿まで戻り、返信が表示されたらもう一度共有してください。' };
     const output = { kind: 'x', url: posts[0].url, posts };
@@ -108,6 +137,14 @@ var ExtensionPreprocessingJS = (() => {
   }
 
   return {
+    readSingle() {
+      try {
+        const root = statusURL(window.location.href);
+        return root ? collect(root, true) : { kind: 'x', error: 'Xの投稿ページを開いてください。' };
+      } catch {
+        return { kind: 'x', error: 'Xの投稿を読み取れませんでした。' };
+      }
+    },
     run(args) {
       let output = { kind: 'other' };
       try {

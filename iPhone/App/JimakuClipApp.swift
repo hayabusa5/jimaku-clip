@@ -12,6 +12,7 @@ struct ContentView: View {
     @State private var copiedLines: Int?
     @State private var error: String?
     @State private var sharePayload: SharePayload?
+    @State private var xPostLink: XPostLink?
     @State private var started = false
 
     var body: some View {
@@ -23,7 +24,7 @@ struct ContentView: View {
                         header
                         inputCard
                         if let copiedLines { success(lines: copiedLines) }
-                        if let message = inputMessage { errorCard(message) }
+                        if let message = error { errorCard(message) }
                         instructions
                         TranscriptWebView(webView: reader.webView)
                             .frame(height: 64)
@@ -39,6 +40,10 @@ struct ContentView: View {
                 ShareSheet(text: payload.text)
                     .presentationDetents([.medium, .large])
                     .ignoresSafeArea()
+            }
+            .sheet(item: $xPostLink) { link in
+                XPostBrowserView(link: link) { xPostLink = nil }
+                    .interactiveDismissDisabled()
             }
             .task {
                 #if DEBUG
@@ -58,22 +63,13 @@ struct ContentView: View {
             Image(systemName: "play.rectangle.on.rectangle.fill")
                 .font(.system(size: 37, weight: .bold))
                 .foregroundStyle(JimakuTheme.purple)
-            Text("YouTubeの文字起こし")
+            Text("YouTubeとXをコピー")
                 .font(.title2.weight(.bold))
                 .foregroundStyle(JimakuTheme.ink)
-            Text("時刻と本文をコピーして、共有画面を開きます。")
+            Text("時刻付きの字幕や投稿をコピーし、共有画面を開きます。")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         }
-    }
-
-    private var inputMessage: String? {
-        if JimakuURL.from(input) == nil,
-           input.range(of: #"(?i)https?://(?:(?:www|mobile|m)\.)?(?:x|twitter)\.com/"#,
-                       options: .regularExpression) != nil {
-            return "Xの投稿はSafariで開き、「共有」から「字幕クリップ」を選んでください。URLだけでは返信を読めません。"
-        }
-        return error
     }
 
     // 手入力の変更だけで前の結果を消す。ペースト直後の判定結果は残す。
@@ -88,12 +84,14 @@ struct ContentView: View {
     private var inputCard: some View {
         VStack(alignment: .leading, spacing: 13) {
             HStack {
-                Text("動画のURL").font(.headline).foregroundStyle(JimakuTheme.ink)
+                Text("動画・投稿のURL").font(.headline).foregroundStyle(JimakuTheme.ink)
                 Spacer()
                 PasteButton(payloadType: String.self) { values in
                     guard let value = values.first else { return }
                     input = value
-                    Task { await copyTranscript() }
+                    copiedLines = nil
+                    error = nil
+                    if XPostLink(value) == nil { Task { await copyTranscript() } }
                 }.tint(JimakuTheme.purple).disabled(reader.isLoading || sharePayload != nil)
             }
             TextField("https://www.youtube.com/watch?v=...", text: editedInput, axis: .vertical)
@@ -104,14 +102,23 @@ struct ContentView: View {
                 .textFieldStyle(.plain)
                 .padding(14)
                 .background(.white, in: RoundedRectangle(cornerRadius: 12))
-            Button(action: { Task { await copyTranscript() } }) {
-                Label(reader.isLoading ? "取得中…" : "文字起こしをコピー", systemImage: reader.isLoading ? "hourglass" : "doc.on.doc.fill")
+            Button {
+                if let link = XPostLink(input) {
+                    xPostLink = link
+                } else {
+                    Task { await copyTranscript() }
+                }
+            } label: {
+                let post = XPostLink(input) != nil
+                Label(reader.isLoading ? "取得中…" : (post ? "Xで投稿を開く" : "文字起こしをコピー"),
+                      systemImage: post ? "arrow.up.right.square" : "doc.on.doc.fill")
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 15)
             }
             .buttonStyle(.borderedProminent)
             .tint(JimakuTheme.purple)
-            .disabled(reader.isLoading || sharePayload != nil || JimakuURL.from(input) == nil)
+            .disabled(reader.isLoading || sharePayload != nil ||
+                      (JimakuURL.from(input) == nil && XPostLink(input) == nil))
         }
         .padding(16)
         .background(.white.opacity(0.8), in: RoundedRectangle(cornerRadius: 20))
@@ -132,14 +139,18 @@ struct ContentView: View {
 
     private var instructions: some View {
         VStack(alignment: .leading, spacing: 9) {
-            Label("YouTubeから直接コピー", systemImage: "play.rectangle").font(.headline).foregroundStyle(JimakuTheme.ink)
-            Text("動画の「共有」から「その他」を開き、「字幕クリップ」を選びます。")
+            Label("YouTubeやBraveからコピー", systemImage: "play.rectangle").font(.headline).foregroundStyle(JimakuTheme.ink)
+            Text("動画ページの「共有」から「字幕クリップ」を選びます。見つからない場合は「その他」を開いてください。")
             Divider().padding(.vertical, 5)
             Label("Xの投稿と返信をコピー", systemImage: "bubble.left.and.bubble.right")
                 .font(.headline).foregroundStyle(JimakuTheme.ink)
-            Text("SafariでXの投稿を開き、返信が表示されたら「共有」から「字幕クリップ」を選びます。")
-            Text("読み込み済みの本文と投稿者名、リンクが対象です。XのアプリやURLだけの共有には対応していません。")
+            Text("Safariでは「この投稿だけコピー」または「返信もまとめてコピー」を選べます。Braveではリンクを共有して「Xで投稿を開く」から「この投稿をコピー」を押します。")
+            Text("表示名、投稿日時、本文、投稿リンクをコピーします。")
                 .font(.footnote)
+            Divider().padding(.vertical, 5)
+            Label("Braveで選んだ文章", systemImage: "text.quote")
+                .font(.headline).foregroundStyle(JimakuTheme.ink)
+            Text("記事や投稿の文章を選び、選択メニューの「共有」から「字幕クリップ」を開きます。内容を確認して「コピーして共有」を押します。")
             Divider().padding(.vertical, 5)
             Text("コピーはこのiPhone内だけです。共有先は自分で選べます。コピーだけでよければ共有画面を閉じてください。")
                 .font(.footnote).padding(.top, 8)
@@ -154,7 +165,7 @@ struct ContentView: View {
         copiedLines = nil
         error = nil
         guard JimakuURL.from(input) != nil else {
-            error = "YouTubeのURLを入力してください。"
+            error = "YouTubeの動画かXの投稿のURLを入力してください。"
             return
         }
         do {
@@ -179,4 +190,15 @@ private struct ShareSheet: UIViewControllerRepresentable {
     }
 
     func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
+}
+
+private struct XPostBrowserView: UIViewControllerRepresentable {
+    let link: XPostLink
+    let onClose: () -> Void
+
+    func makeUIViewController(context: Context) -> UINavigationController {
+        UINavigationController(rootViewController: XPostBrowser(link: link, onClose: onClose))
+    }
+
+    func updateUIViewController(_ uiViewController: UINavigationController, context: Context) {}
 }
