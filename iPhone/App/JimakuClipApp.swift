@@ -23,7 +23,7 @@ struct ContentView: View {
                         header
                         inputCard
                         if let copiedLines { success(lines: copiedLines) }
-                        if let error { errorCard(error) }
+                        if let message = inputMessage { errorCard(message) }
                         instructions
                         TranscriptWebView(webView: reader.webView)
                             .frame(height: 64)
@@ -67,6 +67,24 @@ struct ContentView: View {
         }
     }
 
+    private var inputMessage: String? {
+        if JimakuURL.from(input) == nil,
+           input.range(of: #"(?i)https?://(?:(?:www|mobile|m)\.)?(?:x|twitter)\.com/"#,
+                       options: .regularExpression) != nil {
+            return "Xの投稿はSafariで開き、「共有」から「字幕クリップ」を選んでください。URLだけでは返信を読めません。"
+        }
+        return error
+    }
+
+    // 手入力の変更だけで前の結果を消す。ペースト直後の判定結果は残す。
+    private var editedInput: Binding<String> {
+        Binding(get: { input }, set: { value in
+            input = value
+            copiedLines = nil
+            error = nil
+        })
+    }
+
     private var inputCard: some View {
         VStack(alignment: .leading, spacing: 13) {
             HStack {
@@ -78,16 +96,11 @@ struct ContentView: View {
                     Task { await copyTranscript() }
                 }.tint(JimakuTheme.purple).disabled(reader.isLoading || sharePayload != nil)
             }
-            TextField("https://www.youtube.com/watch?v=...", text: $input, axis: .vertical)
+            TextField("https://www.youtube.com/watch?v=...", text: editedInput, axis: .vertical)
                 .textInputAutocapitalization(.never)
                 .keyboardType(.URL)
                 .autocorrectionDisabled()
-                .disabled(reader.isLoading)
-                .onChange(of: input) {
-                    copiedLines = nil
-                    error = nil
-                    sharePayload = nil
-                }
+                .disabled(reader.isLoading || sharePayload != nil)
                 .textFieldStyle(.plain)
                 .padding(14)
                 .background(.white, in: RoundedRectangle(cornerRadius: 12))
@@ -140,7 +153,10 @@ struct ContentView: View {
         guard !reader.isLoading, sharePayload == nil else { return }
         copiedLines = nil
         error = nil
-        guard JimakuURL.from(input) != nil else { error = "YouTubeのURLを入力してください"; return }
+        guard JimakuURL.from(input) != nil else {
+            error = "YouTubeのURLを入力してください。"
+            return
+        }
         do {
             let text = try await reader.fetch(input)
             ClipSharing.copy(text)
